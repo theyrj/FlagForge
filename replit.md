@@ -8,6 +8,14 @@ FeatureFlag Pro is a comprehensive feature flag A/B testing platform built with 
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes
+
+**2025-01-14**: Fixed TypeScript errors and prepared project for GitHub
+- Fixed type compatibility issues in storage layer
+- Created comprehensive README with architecture documentation
+- Added .gitignore and LICENSE files
+- Updated documentation to clarify Node.js/Express implementation (not Spring Boot)
+
 ## System Architecture
 
 ### Frontend Architecture

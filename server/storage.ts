@@ -176,6 +176,7 @@ export class MemStorage implements IStorage {
     const flag: FeatureFlag = {
       id,
       ...insertFlag,
+      description: insertFlag.description || null,
       createdAt: now,
       updatedAt: now,
     };
@@ -240,6 +241,7 @@ export class MemStorage implements IStorage {
     const segment: UserSegment = {
       id,
       ...insertSegment,
+      enabled: insertSegment.enabled ?? true,
       createdAt: new Date(),
     };
     this.userSegments.set(id, segment);
@@ -282,6 +284,7 @@ export class MemStorage implements IStorage {
     const activity: FlagActivity = {
       id,
       ...insertActivity,
+      details: insertActivity.details || null,
       timestamp: new Date(),
     };
     this.flagActivities.set(id, activity);
@@ -297,6 +300,10 @@ export class MemStorage implements IStorage {
     const analytics: Analytics = {
       id,
       ...insertAnalytics,
+      impressions: insertAnalytics.impressions ?? 0,
+      conversions: insertAnalytics.conversions ?? 0,
+      errors: insertAnalytics.errors ?? 0,
+      uniqueUsers: insertAnalytics.uniqueUsers ?? 0,
     };
     this.analytics.set(id, analytics);
     return analytics;

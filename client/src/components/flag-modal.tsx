@@ -157,7 +157,7 @@ export function FlagModal({ isOpen, onClose }: FlagModalProps) {
             <div className="space-y-2">
               <Label htmlFor="initialState">Initial State</Label>
               <Select 
-                value={formData.enabled.toString()} 
+                value={formData.enabled?.toString() || 'false'} 
                 onValueChange={(value) => handleInputChange('enabled', value === 'true')}
               >
                 <SelectTrigger data-testid="select-flag-initial-state">
